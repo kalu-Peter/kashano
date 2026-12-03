@@ -30,6 +30,9 @@ export default function Nav() {
         <button className="lang" type="button" onClick={toggle} aria-label="Change language">
           <T sw="English" en="Kiswahili" />
         </button>
+        <a className="lang admin-btn" href="#/admin">
+          <T sw="Msimamizi" en="Admin" />
+        </a>
       </div>
     </nav>
   )

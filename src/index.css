@@ -46,9 +46,24 @@ img { max-width: 100%; }
 .links a { text-decoration: none; padding: 10px 0; opacity: 0.9; }
 .links a:hover { opacity: 1; text-decoration: underline; }
 .lang { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.6); border-radius: 999px; min-height: 40px; padding: 0 14px; font: inherit; font-weight: 800; cursor: pointer; }
+.admin-btn { display: inline-flex; align-items: center; text-decoration: none; }
+
+/* ---------- Admin login ---------- */
+.admin { min-height: 100vh; display: grid; place-items: center; padding: 24px var(--gutter); background: var(--deep); }
+.admin-card { width: min(400px, 100%); display: grid; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+.admin-card img { width: 64px; height: 64px; border-radius: 50%; background: #fff; justify-self: center; }
+.admin-card h1 { font-size: 26px; text-align: center; margin-bottom: 6px; }
+.admin-card label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
+.admin-card input { font: inherit; min-height: 46px; padding: 8px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); }
+.admin-card input:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+.admin-card .btn { justify-content: center; margin-top: 6px; }
+.admin-note { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--leaf); color: var(--soft); font-size: 14px; }
+.admin-back { justify-self: center; font-size: 14px; color: var(--soft); }
+
 @media (max-width: 760px) {
   .links { order: 3; width: 100%; margin: 0; justify-content: space-between; font-size: 14px; }
   .lang { margin-left: auto; }
+  .lang.admin-btn { margin-left: 0; }
 }
 
 /* ---------- Hero ---------- */
