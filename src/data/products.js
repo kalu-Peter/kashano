@@ -1,6 +1,6 @@
 // Product catalogue. Descriptions are drafts for the client to confirm.
 // Keep wording to ingredients, traditional use and directions: no cure claims.
-// `color` tints the placeholder jar; add `image: '/products/xyz.jpg'` once real photos arrive.
+// `image` is the product label in public/products/; `color` tints the placeholder jar when there is none.
 
 export const categories = {
   all: { sw: 'Zote', en: 'All' },
@@ -11,6 +11,7 @@ export const categories = {
 export const products = [
   {
     id: 'womens-care',
+    image: '/products/womens-care.jpg',
     category: 'herb',
     color: '#7a3e12',
     name: "Kashano Women's Care",
@@ -23,6 +24,7 @@ export const products = [
   },
   {
     id: 'kifua-pumzi',
+    image: '/products/nimonia-pumu.jpg',
     category: 'herb',
     color: '#5a3a10',
     name: 'Kifua na Pumzi',
@@ -38,6 +40,7 @@ export const products = [
   },
   {
     id: 'tumbo',
+    image: '/products/vidonda-tumbo.jpg',
     category: 'herb',
     color: '#3b1e0c',
     name: 'Mchanganyiko wa Tumbo',
@@ -52,7 +55,25 @@ export const products = [
     },
   },
   {
+    id: 'mirija-uzazi',
+    category: 'herb',
+    image: '/products/mirija-ya-uzazi.jpg',
+    color: '#1d3f8f',
+    name: 'Mirija ya Uzazi',
+    size: '2 chupa / 2 bottles',
+    description: {
+      sw: 'Mchanganyiko wa asili ulioandaliwa na Dk. Hamisi Kibwana, unaotumika kitamaduni kwa afya ya uzazi ya mwanamke.',
+      en: "A traditional blend prepared by Dr Hamisi Kibwana, used traditionally for women's reproductive health.",
+    },
+    usage: { sw: 'Kijiko kimoja asubuhi na jioni.', en: 'One spoon morning and evening.' },
+    caution: {
+      sw: 'Usitumie ukiwa mjamzito. Kwa matatizo ya kupata mimba, fanya pia vipimo hospitali.',
+      en: 'Do not use during pregnancy. For difficulty conceiving, also get tested at a health facility.',
+    },
+  },
+  {
     id: 'baraka',
+    image: '/products/baraka.jpg',
     category: 'oil',
     color: '#c9a227',
     name: 'Mafuta ya Baraka',
@@ -65,6 +86,7 @@ export const products = [
   },
   {
     id: 'mpendwapendwa',
+    image: '/products/mpendwapendwa.jpg',
     category: 'oil',
     color: '#b3261e',
     name: 'Mafuta ya Mpendwapendwa',
@@ -76,6 +98,7 @@ export const products = [
   },
   {
     id: 'hasadi-guard',
+    image: '/products/hasadi-guard.jpg',
     category: 'oil',
     color: '#1e5631',
     name: 'Mafuta Hasadi Guard',
