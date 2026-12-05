@@ -9,6 +9,8 @@ import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import WhatsAppFab from './components/WhatsAppFab.jsx'
 import Admin from './components/admin/Admin.jsx'
+import ProductsPage from './pages/ProductsPage.jsx'
+import ProductPage from './pages/ProductPage.jsx'
 import { trackPageView, trackWhatsAppClicks } from './lib/track.js'
 
 function useHash() {
@@ -21,23 +23,43 @@ function useHash() {
   return hash
 }
 
-function Site() {
+function Home() {
+  return (
+    <>
+      <Hero />
+      <About />
+      <Chimati />
+      <Products />
+      <Services />
+      <Contact />
+    </>
+  )
+}
+
+// Public routes: #/bidhaa (all products), #/bidhaa/<id> (one product); any other hash is the homepage,
+// where plain hashes like #huduma are section anchors.
+function Site({ hash }) {
   useEffect(() => {
     trackPageView()
     return trackWhatsAppClicks()
   }, [])
 
+  // New page: start at the top. Section anchor: scroll to it once the homepage has rendered
+  // (needed when coming from a product page, where the section doesn't exist yet).
+  useEffect(() => {
+    if (hash.startsWith('#/')) window.scrollTo({ top: 0, behavior: 'instant' })
+    else if (hash.length > 1) document.getElementById(hash.slice(1))?.scrollIntoView()
+  }, [hash])
+
+  const product = hash.match(/^#\/bidhaa\/(.+)$/)
+  let page = <Home />
+  if (product) page = <ProductPage id={decodeURIComponent(product[1])} />
+  else if (hash === '#/bidhaa') page = <ProductsPage />
+
   return (
     <>
-      <Nav />
-      <main>
-        <Hero />
-        <About />
-        <Chimati />
-        <Products />
-        <Services />
-        <Contact />
-      </main>
+      <Nav hash={hash} />
+      <main>{page}</main>
       <Footer />
       <WhatsAppFab />
     </>
@@ -47,5 +69,5 @@ function Site() {
 export default function App() {
   const hash = useHash()
   if (hash.startsWith('#/admin')) return <Admin route={hash.slice('#/admin'.length).replace(/^\//, '')} />
-  return <Site />
+  return <Site hash={hash} />
 }
