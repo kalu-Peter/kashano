@@ -2,11 +2,11 @@ import { T } from '../context/LangContext.jsx'
 import { motto } from '../data/site.js'
 import { waLink, generalMessage } from '../lib/whatsapp.js'
 import { WhatsAppIcon } from './Icons.jsx'
-import HeroScene from './HeroScene.jsx'
 
 export default function Hero() {
   return (
     <header className="band hero" id="top">
+      <img className="hero-photo" src="/hero2.jpg" alt="" width="678" height="452" fetchpriority="high" />
       <div className="wrap">
         <div className="top">
           <div>
@@ -32,10 +32,6 @@ export default function Hero() {
               <T sw="Tazama bidhaa" en="See products" />
             </a>
           </div>
-        </div>
-        <div className="scene" aria-hidden="true">
-          <HeroScene />
-          <img className="seal" src="/logo.jpg" alt="" />
         </div>
       </div>
     </header>
