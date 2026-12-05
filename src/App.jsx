@@ -8,7 +8,8 @@ import Services from './components/Services.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import WhatsAppFab from './components/WhatsAppFab.jsx'
-import AdminLogin from './components/AdminLogin.jsx'
+import Admin from './components/admin/Admin.jsx'
+import { trackPageView, trackWhatsAppClicks } from './lib/track.js'
 
 function useHash() {
   const [hash, setHash] = useState(window.location.hash)
@@ -20,12 +21,11 @@ function useHash() {
   return hash
 }
 
-export default function App() {
-  const hash = useHash()
-
-  if (hash === '#/admin') {
-    return <AdminLogin />
-  }
+function Site() {
+  useEffect(() => {
+    trackPageView()
+    return trackWhatsAppClicks()
+  }, [])
 
   return (
     <>
@@ -42,4 +42,10 @@ export default function App() {
       <WhatsAppFab />
     </>
   )
+}
+
+export default function App() {
+  const hash = useHash()
+  if (hash.startsWith('#/admin')) return <Admin route={hash.slice('#/admin'.length).replace(/^\//, '')} />
+  return <Site />
 }

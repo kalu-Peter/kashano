@@ -1,10 +1,34 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { T, useT } from '../context/LangContext.jsx'
-import { categories, products } from '../data/products.js'
+import { categories as fallbackCategories, products as fallbackProducts } from '../data/products.js'
+import { api } from '../lib/api.js'
 import ProductCard from './ProductCard.jsx'
+
+// Products come from the admin database. If the API can't be reached (e.g. static hosting),
+// the bundled list in src/data/products.js is shown instead.
+function useCatalogue() {
+  const [data, setData] = useState({ categories: fallbackCategories, products: fallbackProducts })
+
+  useEffect(() => {
+    let live = true
+    api
+      .catalogue()
+      .then(({ categories, products }) => {
+        if (!live) return
+        const cats = { all: fallbackCategories.all }
+        for (const c of categories) cats[c.id] = { sw: c.sw, en: c.en }
+        setData({ categories: cats, products })
+      })
+      .catch(() => { /* keep the bundled list */ })
+    return () => { live = false }
+  }, [])
+
+  return data
+}
 
 export default function Products() {
   const t = useT()
+  const { categories, products } = useCatalogue()
   const [cat, setCat] = useState('all')
   const shown = products.filter((p) => cat === 'all' || p.category === cat)
 
@@ -23,7 +47,7 @@ export default function Products() {
         </div>
         <div className="grid">
           {shown.map((p) => (
-            <ProductCard key={p.id} product={p} />
+            <ProductCard key={p.id} product={p} categories={categories} />
           ))}
         </div>
         <p className="small">

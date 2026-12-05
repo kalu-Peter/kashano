@@ -1,9 +1,9 @@
 import { T, useT } from '../context/LangContext.jsx'
-import { categories } from '../data/products.js'
+import { categories as defaultCategories } from '../data/products.js'
 import { waLink, orderMessage } from '../lib/whatsapp.js'
 import { Jar } from './Icons.jsx'
 
-export default function ProductCard({ product: p }) {
+export default function ProductCard({ product: p, categories = defaultCategories }) {
   const t = useT()
   return (
     <article className="card">
@@ -12,16 +12,18 @@ export default function ProductCard({ product: p }) {
       </div>
       <div className="body">
         <span className="tag">
-          {t(categories[p.category])}
+          {t(categories[p.category] ?? '')}
           {p.size ? ` · ${p.size}` : ''}
         </span>
         <h3>{p.name}</h3>
         <p>{t(p.description)}</p>
-        <div className="use">
-          <b><T sw="Matumizi:" en="How to use:" /></b> {t(p.usage)}
-        </div>
+        {p.usage && (
+          <div className="use">
+            <b><T sw="Matumizi:" en="How to use:" /></b> {t(p.usage)}
+          </div>
+        )}
         {p.caution && <div className="note">{t(p.caution)}</div>}
-        <a className="btn wa" href={waLink(orderMessage(p.name))}>
+        <a className="btn wa" href={waLink(orderMessage(p.name))} data-product={p.id}>
           <T sw="Agiza" en="Order" />
         </a>
       </div>

@@ -1,0 +1,6 @@
+# Apache (cPanel) rules for the API folder.
+# Block direct access to settings and helper code; only the endpoint files are public.
+<FilesMatch "^(config\.php|config\.local\.php|config\.local\.example\.php)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/api/lib/
