@@ -5,6 +5,7 @@ import AdminLogin from '../AdminLogin.jsx'
 import Overview from './Overview.jsx'
 import ProductsPage from './ProductsPage.jsx'
 import OrdersPage from './OrdersPage.jsx'
+import ReviewsPage from './ReviewsPage.jsx'
 import UsersPage from './UsersPage.jsx'
 import AccountPage from './AccountPage.jsx'
 
@@ -12,12 +13,13 @@ const TABS = [
   { route: '', label: { sw: 'Muhtasari', en: 'Overview' } },
   { route: 'orders', label: { sw: 'Oda', en: 'Orders' } },
   { route: 'products', label: { sw: 'Bidhaa', en: 'Products' } },
+  { route: 'reviews', label: { sw: 'Maoni', en: 'Reviews' } },
   { route: 'users', label: { sw: 'Wasimamizi', en: 'Admins' }, owner: true },
   { route: 'account', label: { sw: 'Akaunti yangu', en: 'My account' } },
 ]
 
 // #/admin entry: checks the session, then shows the login form or the admin area.
-// Sub-pages: #/admin, #/admin/orders, #/admin/products, #/admin/users, #/admin/account
+// Sub-pages: #/admin, #/admin/orders, #/admin/products, #/admin/reviews, #/admin/users, #/admin/account
 export default function Admin({ route }) {
   const { lang, toggle } = useLang()
   const [admin, setAdmin] = useState(undefined) // undefined = still checking
@@ -82,6 +84,7 @@ export default function Admin({ route }) {
         {current.route === '' && <Overview {...page} />}
         {current.route === 'orders' && <OrdersPage {...page} />}
         {current.route === 'products' && <ProductsPage {...page} />}
+        {current.route === 'reviews' && <ReviewsPage {...page} />}
         {current.route === 'users' && <UsersPage {...page} />}
         {current.route === 'account' && <AccountPage {...page} />}
       </main>

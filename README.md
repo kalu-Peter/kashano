@@ -32,6 +32,9 @@ Run `create_admin.php` again with the same email to reset an owner's password fr
 **Upgrading a database made before orders existed:** run once
 `C:/xampp/mysql/bin/mysql -u root kashano < database/migrations/002_orders.sql`
 
+**Upgrading a database made before reviews existed:** run once
+`C:/xampp/mysql/bin/mysql -u root kashano < database/migrations/003_reviews.sql`
+
 **Each time you develop** (two terminals):
 ```bash
 php -S localhost:8000   # from the project root – serves /api
@@ -54,6 +57,8 @@ npm run dev             # Vite proxies /api to port 8000
 | Email (PHPMailer) and WhatsApp (Cloud API) sending | `api/lib/notify.php` |
 | Admin orders list / status | `api/admin/orders.php`, `src/components/admin/OrdersPage.jsx` |
 | Cart (saved in the browser) and checkout page | `src/context/CartContext.jsx`, `src/pages/CartPage.jsx` |
+| Product reviews: read / post, and the section on the product page | `api/reviews.php`, `src/components/Reviews.jsx` |
+| Admin review approval | `api/admin/reviews.php`, `src/components/admin/ReviewsPage.jsx` |
 
 **Admin roles:** *Owner* manages products, sees analytics and adds/deactivates/deletes admins.
 *Editor* manages products and sees analytics. You can't demote, deactivate or delete yourself, and the
@@ -67,6 +72,11 @@ person on one day. Bots are ignored. Set `analytics_secret` and `timezone` in `c
 Security: passwords are stored with `password_hash`; 5 failed logins per IP lock that IP out for 15 minutes;
 the session cookie is HttpOnly + SameSite=Strict; uploads are checked to be real JPG/PNG/WebP (max 3 MB) and
 saved under random names in a folder where PHP is switched off.
+
+**Reviews:** every product page has a *Customer reviews* section (star rating, summary, list, and a form).
+A new review is saved as *waiting* and appears on the site only after an admin approves it under
+**Admin → Reviews**, where it can also be hidden or deleted. Each connection can post at most
+`reviews_per_hour` reviews (default 3); bots are caught by a hidden field.
 
 ## Orders (cart → email + WhatsApp)
 

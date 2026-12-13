@@ -454,6 +454,52 @@ img { max-width: 100%; }
 .pill.bad { background: light-dark(#fdecea, #3a1714); color: light-dark(#8a1c12, #f4b8b0); }
 @media (max-width: 640px) { .order-body { grid-template-columns: 1fr; } }
 
+/* ---------- Product reviews ---------- */
+.stars { --fill: 0%; display: inline-block; line-height: 1; letter-spacing: 0.08em; white-space: nowrap; background: linear-gradient(90deg, var(--gold) var(--fill), var(--line) var(--fill)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rv-layout { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: start; }
+.rv-summary { background: var(--leaf); border-radius: 18px; padding: 20px; }
+.rv-summary .muted { margin: 0; }
+.rv-avg { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.rv-avg > b { font-size: 48px; line-height: 1; color: var(--green); }
+.rv-avg > div { display: grid; gap: 4px; }
+.rv-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
+.rv-bars li { display: grid; grid-template-columns: 32px 1fr 28px; align-items: center; gap: 8px; }
+.rv-bars li > :last-child { text-align: right; }
+.rv-bar { height: 8px; border-radius: 999px; background: var(--card); overflow: hidden; }
+.rv-bar > span { display: block; height: 100%; background: var(--gold); border-radius: inherit; }
+.rv-main { display: grid; gap: 18px; justify-items: start; }
+.rv-main > * { width: 100%; }
+.rv-main > .btn { width: auto; }
+.rv-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.rv-item { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.rv-item:first-child { padding-top: 0; }
+.rv-item-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.rv-item-head .muted { margin: 0; font-size: 14px; }
+.rv-item-head time { margin-left: auto; }
+.rv-item p { margin: 8px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+.rv-form h3 { margin: 0; font-size: 20px; }
+.rv-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.rv-form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.rv-thanks { font-size: 15px; color: var(--green); font-weight: 700; }
+.star-pick { border: 0; margin: 0; padding: 0; min-width: 0; }
+.star-pick legend { font-weight: 700; padding: 0; margin-bottom: 4px; }
+.star-pick-row { display: flex; align-items: center; gap: 2px; }
+.star-pick label { font-size: 34px; line-height: 1; color: var(--line); cursor: pointer; padding: 2px; border-radius: 8px; }
+.star-pick label.on { color: var(--gold); }
+.star-pick label:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 1px; }
+.star-pick-word { margin-left: 10px; font-weight: 700; color: var(--soft); }
+@media (max-width: 760px) {
+  .rv-layout, .rv-form-row { grid-template-columns: 1fr; }
+  .rv-form-actions .btn { flex: 1; justify-content: center; }
+}
+
+/* ---------- Admin reviews ---------- */
+.order.is-pending { border-left-color: var(--gold); }
+.order.is-approved { border-left-color: var(--green); }
+.order.is-hidden { border-left-color: var(--line); opacity: 0.75; }
+.review-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.review-actions .btn { min-height: 38px; padding: 6px 14px; font-size: 14px; }
+
 /* ---------- Footer ---------- */
 .footer { background: var(--deep); color: #dfe9e1; padding: 28px var(--gutter); font-size: 14px; }
 .footer .wrap { display: grid; gap: 14px; }

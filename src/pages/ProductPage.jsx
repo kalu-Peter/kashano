@@ -5,6 +5,7 @@ import { waLink, orderMessage } from '../lib/whatsapp.js'
 import { Jar, WhatsAppIcon } from '../components/Icons.jsx'
 import ProductCard from '../components/ProductCard.jsx'
 import AddToCart from '../components/AddToCart.jsx'
+import Reviews from '../components/Reviews.jsx'
 
 const SITE_TITLE = document.title
 
@@ -90,6 +91,8 @@ export default function ProductPage({ id }) {
           </article>
         </div>
       </section>
+
+      <Reviews product={p} />
 
       {related.length > 0 && (
         <section className="band">

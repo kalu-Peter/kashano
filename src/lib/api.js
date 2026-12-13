@@ -27,6 +27,12 @@ async function request(path, { method = 'GET', json, form } = {}) {
 export const api = {
   catalogue: () => request('products.php'),
   placeOrder: (order) => request('orders.php', { method: 'POST', json: order }),
+  reviews: (product) => request(`reviews.php?product=${encodeURIComponent(product)}`),
+  addReview: (review) => request('reviews.php', { method: 'POST', json: review }),
+
+  adminReviews: (status = '') => request(`admin/reviews.php${status ? `?status=${encodeURIComponent(status)}` : ''}`),
+  setReviewStatus: (id, status) => request(`admin/reviews.php?id=${encodeURIComponent(id)}`, { method: 'POST', json: { status } }),
+  deleteReview: (id) => request(`admin/reviews.php?id=${encodeURIComponent(id)}`, { method: 'DELETE' }),
 
   orders: (status = '') => request(`admin/orders.php${status ? `?status=${encodeURIComponent(status)}` : ''}`),
   setOrderStatus: (id, status) => request(`admin/orders.php?id=${encodeURIComponent(id)}`, { method: 'POST', json: { status } }),

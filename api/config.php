@@ -27,6 +27,10 @@ $config = [
     // Link to the admin orders page, put in alerts. Set to the live address on the server.
     'admin_url' => 'http://localhost:5173/#/admin/orders',
 
+    // ---------- Reviews ----------
+    // Most reviews one connection (IP) can post per hour. New reviews wait for approval in Admin → Reviews.
+    'reviews_per_hour' => 3,
+
     // ---------- Email ----------
     // 'log'  = development: each email is saved as an .eml file in api/storage/mail/ (double-click to open).
     // 'smtp' = really send, using the smtp_* settings below.
