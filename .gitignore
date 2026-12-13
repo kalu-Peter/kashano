@@ -7,3 +7,8 @@ dist
 api/config.local.php
 api/uploads/products/*
 !api/uploads/products/.gitkeep
+
+# PHP dependencies (composer install) and development mail / WhatsApp logs
+api/vendor/
+api/storage/*
+!api/storage/.htaccess

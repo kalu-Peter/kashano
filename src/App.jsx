@@ -11,6 +11,8 @@ import WhatsAppFab from './components/WhatsAppFab.jsx'
 import Admin from './components/admin/Admin.jsx'
 import ProductsPage from './pages/ProductsPage.jsx'
 import ProductPage from './pages/ProductPage.jsx'
+import ContactPage from './pages/ContactPage.jsx'
+import CartPage from './pages/CartPage.jsx'
 import { trackPageView, trackWhatsAppClicks } from './lib/track.js'
 
 function useHash() {
@@ -36,7 +38,9 @@ function Home() {
   )
 }
 
-// Public routes: #/bidhaa (all products), #/bidhaa/<id> (one product); any other hash is the homepage,
+// Public routes: #/bidhaa (all products), #/bidhaa/<id> (one product), #/mawasiliano (contact),
+// #/kikapu (cart and checkout);
+// any other hash is the homepage,
 // where plain hashes like #huduma are section anchors.
 function Site({ hash }) {
   useEffect(() => {
@@ -55,6 +59,8 @@ function Site({ hash }) {
   let page = <Home />
   if (product) page = <ProductPage id={decodeURIComponent(product[1])} />
   else if (hash === '#/bidhaa') page = <ProductsPage />
+  else if (hash === '#/mawasiliano') page = <ContactPage />
+  else if (hash === '#/kikapu') page = <CartPage />
 
   return (
     <>

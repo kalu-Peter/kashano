@@ -26,6 +26,10 @@ async function request(path, { method = 'GET', json, form } = {}) {
 
 export const api = {
   catalogue: () => request('products.php'),
+  placeOrder: (order) => request('orders.php', { method: 'POST', json: order }),
+
+  orders: (status = '') => request(`admin/orders.php${status ? `?status=${encodeURIComponent(status)}` : ''}`),
+  setOrderStatus: (id, status) => request(`admin/orders.php?id=${encodeURIComponent(id)}`, { method: 'POST', json: { status } }),
 
   me: () => request('auth.php'),
   login: (email, password) => request('auth.php?action=login', { method: 'POST', json: { email, password } }),

@@ -4,6 +4,7 @@ import { useCatalogue } from '../lib/catalogue.js'
 import { waLink, orderMessage } from '../lib/whatsapp.js'
 import { Jar, WhatsAppIcon } from '../components/Icons.jsx'
 import ProductCard from '../components/ProductCard.jsx'
+import AddToCart from '../components/AddToCart.jsx'
 
 const SITE_TITLE = document.title
 
@@ -72,14 +73,17 @@ export default function ProductPage({ id }) {
                 </div>
               )}
 
-              <a className="btn wa pd-order" href={waLink(orderMessage(p.name))} data-product={p.id}>
-                <WhatsAppIcon />
-                <T sw="Agiza kwa WhatsApp" en="Order on WhatsApp" />
-              </a>
+              <div className="pd-order">
+                <AddToCart product={p} />
+                <a className="btn ghost green" href={waLink(orderMessage(p.name))} data-product={p.id}>
+                  <WhatsAppIcon />
+                  <T sw="Uliza kwa WhatsApp" en="Ask on WhatsApp" />
+                </a>
+              </div>
               <p className="small">
                 <T
-                  sw="Bei hutolewa kupitia WhatsApp. Bidhaa hii ni ya asili na haichukui nafasi ya matibabu ya hospitali."
-                  en="Prices are given on WhatsApp. This is a traditional product and does not replace hospital care."
+                  sw="Tutakupigia kuthibitisha bei na usafirishaji baada ya kuagiza. Bidhaa hii ni ya asili na haichukui nafasi ya matibabu ya hospitali."
+                  en="We call you to confirm the price and delivery after you order. This is a traditional product and does not replace hospital care."
                 />
               </p>
             </div>

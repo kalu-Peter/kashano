@@ -1,11 +1,11 @@
 import { T, useT } from '../context/LangContext.jsx'
 import { categories as defaultCategories } from '../data/products.js'
-import { waLink, orderMessage } from '../lib/whatsapp.js'
 import { Jar } from './Icons.jsx'
+import AddToCart from './AddToCart.jsx'
 
 /**
  * Compact card for product grids (2 columns on phones). The whole card opens the product page;
- * the Order button sits above that link and goes straight to WhatsApp.
+ * the Add to cart button sits above that link.
  * Usage and caution are shown on the product page.
  */
 export default function ProductCard({ product: p, categories = defaultCategories }) {
@@ -25,9 +25,7 @@ export default function ProductCard({ product: p, categories = defaultCategories
         </h3>
         <p className="card-desc">{t(p.description)}</p>
         <div className="card-actions">
-          <a className="btn wa" href={waLink(orderMessage(p.name))} data-product={p.id}>
-            <T sw="Agiza" en="Order" />
-          </a>
+          <AddToCart product={p} />
           <span className="card-more" aria-hidden="true">
             <T sw="Maelezo →" en="Details →" />
           </span>

@@ -21,12 +21,16 @@ and falls back to `src/data/products.js` if the API can't be reached.
 C:/xampp/mysql/bin/mysql -u root < database/schema.sql   # creates the `kashano` database and tables
 C:/xampp/mysql/bin/mysql -u root < database/seed.sql     # categories + the 7 current products
 php database/create_admin.php you@example.com "Your Name" # first OWNER account; asks for a password (10+ chars)
+composer install                                          # PHPMailer, into api/vendor/
 ```
 Run `create_admin.php` again with the same email to reset an owner's password from the server.
 
 **Upgrading a database made before analytics/roles existed:** run once
 `C:/xampp/mysql/bin/mysql -u root kashano < database/migrations/001_analytics_and_roles.sql`
 (existing admins become owners).
+
+**Upgrading a database made before orders existed:** run once
+`C:/xampp/mysql/bin/mysql -u root kashano < database/migrations/002_orders.sql`
 
 **Each time you develop** (two terminals):
 ```bash
@@ -46,6 +50,10 @@ npm run dev             # Vite proxies /api to port 8000
 | Front-end tracking (page views, WhatsApp clicks) | `src/lib/track.js` |
 | Uploaded product images | `api/uploads/products/` (git-ignored) |
 | Admin screens | `src/components/admin/` |
+| Checkout: save order + send messages | `api/orders.php`, `api/lib/orders.php` |
+| Email (PHPMailer) and WhatsApp (Cloud API) sending | `api/lib/notify.php` |
+| Admin orders list / status | `api/admin/orders.php`, `src/components/admin/OrdersPage.jsx` |
+| Cart (saved in the browser) and checkout page | `src/context/CartContext.jsx`, `src/pages/CartPage.jsx` |
 
 **Admin roles:** *Owner* manages products, sees analytics and adds/deactivates/deletes admins.
 *Editor* manages products and sees analytics. You can't demote, deactivate or delete yourself, and the
@@ -59,6 +67,38 @@ person on one day. Bots are ignored. Set `analytics_secret` and `timezone` in `c
 Security: passwords are stored with `password_hash`; 5 failed logins per IP lock that IP out for 15 minutes;
 the session cookie is HttpOnly + SameSite=Strict; uploads are checked to be real JPG/PNG/WebP (max 3 MB) and
 saved under random names in a folder where PHP is switched off.
+
+## Orders (cart → email + WhatsApp)
+
+Customers add products to the cart and send the order from `#/kikapu` (name, phone, town; email optional).
+The order is saved, then four messages go out: **email + WhatsApp to the admin**, and **email (if given) +
+WhatsApp to the customer**, in the language they ordered in. There are no prices on the site, so the centre
+calls back to confirm price, payment and delivery. Orders are managed under **Admin → Orders**, which also
+shows which messages were sent or failed. If the server can't be reached, the customer is offered a
+WhatsApp link with the order already written.
+
+**In development nothing is sent.** `mail_driver` and `whatsapp_driver` default to `log`:
+emails are saved as `.eml` files in `api/storage/mail/` (double-click to open) and WhatsApp messages are
+written to `api/storage/whatsapp.log`. Set the real values in `api/config.local.php` when ready.
+
+### Email
+Create the shop mailbox (e.g. `orders@your-domain.co.tz` in cPanel), then in `config.local.php`:
+`order_email`, `mail_from`, `mail_driver => 'smtp'` and the `smtp_*` values (cPanel → Email Accounts →
+Connect Devices). For testing with Gmail: `smtp.gmail.com`, port 587, `tls`, and an *app password*.
+
+### WhatsApp messages
+Sending from the server needs the **WhatsApp Business Cloud API** (Meta); wa.me links can't send on their own.
+1. In Meta Business Manager create a WhatsApp Business account and add a phone number that is **not**
+   already used in the WhatsApp app (or migrate it).
+2. Create two message templates (category *Utility*) with exactly these variables:
+   - `new_order_admin`, English: *New order {{1}} from {{2}} ({{3}}). Items: {{4}}. Location: {{5}}. See the admin panel for details.*
+   - `order_received`, Swahili: *Habari {{1}}, tumepokea oda yako {{2}}: {{3}}. Tutakupigia au kukuandikia hivi punde kuthibitisha bei, malipo na usafirishaji. Asante kwa kuchagua Kashano Herbal Medicine Centre.*
+   - `order_received`, English: *Hello {{1}}, we have received your order {{2}}: {{3}}. We will call or message you soon to confirm the price, payment and delivery. Thank you for choosing Kashano Herbal Medicine Centre.*
+3. Put a permanent system-user token and the phone number ID in `config.local.php`
+   (`whatsapp_driver => 'cloud'`, `whatsapp_token`, `whatsapp_phone_number_id`), and the numbers that should
+   get alerts in `admin_whatsapp`. Meta charges per template message.
+
+Each connection can place at most `orders_per_hour` orders (default 5), since every order sends paid messages.
 
 ## Where things are
 
@@ -95,7 +135,9 @@ The admin needs a host with PHP 8+ and MySQL (e.g. cPanel). Netlify/Vercel can o
 
 1. Create a MySQL database and user in cPanel, then import `database/schema.sql` (remove the `CREATE DATABASE`/`USE` lines if the
    database name differs) and `database/seed.sql`.
-2. `npm run build`, then upload the contents of `dist/` **and** the `api/` folder to `public_html`.
-3. On the server, copy `api/config.local.example.php` to `api/config.local.php`, fill in the DB details and keep `secure_cookies => true` (HTTPS).
+2. `composer install --no-dev` and `npm run build`, then upload the contents of `dist/` **and** the `api/` folder
+   (including `api/vendor/`) to `public_html`.
+3. On the server, copy `api/config.local.example.php` to `api/config.local.php`, fill in the DB details and keep `secure_cookies => true` (HTTPS),
+   and add the email / WhatsApp settings (see "Orders" above).
 4. Make `api/uploads/products/` writable, and create the first admin with `php database/create_admin.php` over SSH
    (upload `database/` for this step only, then delete it from the server).

@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { T, useLang, useT } from '../context/LangContext.jsx'
+import { useCart } from '../context/CartContext.jsx'
+import { CartIcon } from './Icons.jsx'
 
 const links = [
   { href: '#kuhusu', sw: 'Kuhusu', en: 'About' },
   { href: '#/bidhaa', sw: 'Bidhaa', en: 'Products' },
   { href: '#huduma', sw: 'Huduma', en: 'Services' },
-  { href: '#mawasiliano', sw: 'Mawasiliano', en: 'Contact' },
+  { href: '#/mawasiliano', sw: 'Mawasiliano', en: 'Contact' },
 ]
 
 export default function Nav({ hash = '' }) {
   const { toggle } = useLang()
   const t = useT()
+  const { count } = useCart()
   const [open, setOpen] = useState(false)
   const navRef = useRef(null)
   const buttonRef = useRef(null)
@@ -34,7 +37,7 @@ export default function Nav({ hash = '' }) {
     }
   }, [open])
 
-  const current = (href) => (href === '#/bidhaa' ? hash.startsWith('#/bidhaa') : false)
+  const current = (href) => href.startsWith('#/') && hash.startsWith(href)
 
   return (
     <nav className={`nav${open ? ' is-open' : ''}`} aria-label="Main" ref={navRef}>
@@ -78,6 +81,16 @@ export default function Nav({ hash = '' }) {
             </a>
           </div>
         </div>
+
+        <a
+          className="cart-link"
+          href="#/kikapu"
+          aria-current={hash === '#/kikapu' ? 'page' : undefined}
+          aria-label={t({ sw: `Kikapu, bidhaa ${count}`, en: `Cart, ${count} ${count === 1 ? 'item' : 'items'}` })}
+        >
+          <CartIcon />
+          {count > 0 && <span className="cart-count" aria-hidden="true">{count > 99 ? '99+' : count}</span>}
+        </a>
       </div>
     </nav>
   )

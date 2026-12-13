@@ -9,6 +9,16 @@ export function WhatsAppIcon({ size = 20 }) {
   )
 }
 
+export function CartIcon({ size = 22 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" />
+      <circle cx="10" cy="20" r="1.4" fill="currentColor" stroke="none" />
+      <circle cx="17" cy="20" r="1.4" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
 export function PinIcon({ color = 'var(--green)' }) {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">

@@ -1,0 +1,13 @@
+{
+    "name": "kashano/site-api",
+    "description": "PHP API for the Kashano site",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "phpmailer/phpmailer": "^6.9"
+    },
+    "config": {
+        "vendor-dir": "api/vendor",
+        "optimize-autoloader": true
+    }
+}

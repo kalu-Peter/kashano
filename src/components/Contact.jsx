@@ -20,6 +20,9 @@ export default function Contact() {
               </li>
             ))}
           </ul>
+          <a className="btn ghost green contact-more" href="#/mawasiliano">
+            <T sw="Tuma ujumbe / njia zaidi →" en="Send a message / more ways →" />
+          </a>
         </div>
         <div className="addr">
           <p><b><T sw="Kituo" en="Centre" /></b><br />{address.centre}</p>

@@ -18,6 +18,12 @@ export function trackPageView() {
   send({ type: 'page_view', ref: document.referrer || '' })
 }
 
+/** A WhatsApp contact opened from code rather than a link (e.g. the contact form). */
+export const trackContact = () => send({ type: 'contact_click' })
+
+/** Adding to the cart counts as an "Order" click for that product in the dashboard. */
+export const trackAddToCart = (product) => send({ type: 'order_click', product })
+
 /**
  * One listener for every WhatsApp link on the page: links with data-product count as
  * product orders, all others as general contact.
