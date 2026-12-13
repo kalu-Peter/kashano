@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { T, useLang } from '../../context/LangContext.jsx'
 import { api } from '../../lib/api.js'
 import AdminLogin from '../AdminLogin.jsx'
+import ThemeToggle from '../ThemeToggle.jsx'
 import Overview from './Overview.jsx'
 import ProductsPage from './ProductsPage.jsx'
 import OrdersPage from './OrdersPage.jsx'
@@ -67,6 +68,7 @@ export default function Admin({ route }) {
           <button className="lang" type="button" onClick={toggle} aria-label="Language">
             {lang === 'sw' ? 'EN' : 'SW'}
           </button>
+          <ThemeToggle />
           <button className="lang" type="button" onClick={logout}>
             <T sw="Toka" en="Log out" />
           </button>

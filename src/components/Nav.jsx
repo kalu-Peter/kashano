@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { T, useLang, useT } from '../context/LangContext.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { CartIcon } from './Icons.jsx'
+import ThemeToggle from './ThemeToggle.jsx'
 
 const links = [
   { href: '#kuhusu', sw: 'Kuhusu', en: 'About' },
@@ -76,6 +77,7 @@ export default function Nav({ hash = '' }) {
             <button className="lang" type="button" onClick={toggle} aria-label="Change language">
               <T sw="English" en="Kiswahili" />
             </button>
+            <ThemeToggle />
             <a className="lang admin-btn" href="#/admin">
               <T sw="Msimamizi" en="Admin" />
             </a>
